@@ -1,0 +1,177 @@
+{
+  "banda-vermelhos": {
+    "width": 1008,
+    "height": 1008,
+    "widths": [
+      480,
+      800,
+      1008
+    ]
+  },
+  "conservatorio": {
+    "width": 2688,
+    "height": 1792,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "contato-violao": {
+    "width": 514,
+    "height": 914,
+    "widths": [
+      480,
+      514
+    ]
+  },
+  "coro-infantil": {
+    "width": 1200,
+    "height": 1500,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "fli-coro": {
+    "width": 1600,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "fli-plateia": {
+    "width": 1528,
+    "height": 716,
+    "widths": [
+      480,
+      800,
+      1200,
+      1528
+    ]
+  },
+  "gilberto-gil": {
+    "width": 1920,
+    "height": 823,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1920
+    ]
+  },
+  "hero-coral": {
+    "width": 1620,
+    "height": 1790,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1620
+    ]
+  },
+  "joias-do-sertao": {
+    "width": 1000,
+    "height": 1250,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "madrigal-ifba": {
+    "width": 1000,
+    "height": 1250,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "neojiba-coro": {
+    "width": 1000,
+    "height": 1250,
+    "widths": [
+      480,
+      800,
+      1000
+    ]
+  },
+  "opera-cantoras": {
+    "width": 516,
+    "height": 840,
+    "widths": [
+      480,
+      516
+    ]
+  },
+  "opera-palco": {
+    "width": 1200,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "procec-atividade": {
+    "width": 540,
+    "height": 360,
+    "widths": [
+      480,
+      540
+    ]
+  },
+  "procec-grupo": {
+    "width": 540,
+    "height": 540,
+    "widths": [
+      480,
+      540
+    ]
+  },
+  "procec-roda": {
+    "width": 900,
+    "height": 1200,
+    "widths": [
+      480,
+      800,
+      900
+    ]
+  },
+  "sobre-retrato": {
+    "width": 900,
+    "height": 1080,
+    "widths": [
+      480,
+      800,
+      900
+    ]
+  },
+  "vozes-industria-detalhe": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "vozes-industria-palco": {
+    "width": 1200,
+    "height": 800,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  }
+}

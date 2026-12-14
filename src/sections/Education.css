@@ -1,0 +1,106 @@
+.education {
+  padding-bottom: var(--section-space);
+}
+
+.education__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.education__subtitle {
+  max-width: 38rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+.education__list {
+  display: grid;
+  gap: clamp(4rem, 9vw, 8rem);
+  margin: clamp(3rem, 7vw, 5.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education__entry {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* ---------- Fotos ---------- */
+.education__photos {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.education__photos--cluster {
+  grid-template-columns: 1fr 1fr;
+}
+/* a terceira foto ocupa a coluna da direita, na altura das duas primeiras */
+.education__photos--cluster .education__frame:nth-child(1),
+.education__photos--cluster .education__frame:nth-child(2) { aspect-ratio: 3 / 2; }
+.education__photos--cluster .education__frame:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.education__photos--single .education__frame { aspect-ratio: 3 / 2; }
+
+/* ---------- Cartão de texto: moldura fina, como na referência ---------- */
+.education__card {
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  border: 1px solid var(--color-lime-soft);
+}
+
+.education__label {
+  font-family: var(--font-script);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.8rem);
+  line-height: 1;
+  color: var(--color-lime);
+}
+
+.education__title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+  color: var(--color-lime);
+  text-wrap: balance;
+}
+
+.education__description {
+  margin-top: 1.1rem;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ---------- Desktop: assimetria ---------- */
+@media (min-width: 860px) {
+  .education__entry {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .education__photos { grid-column: 1 / 8; }
+  .education__card { grid-column: 9 / 13; }
+
+  .education__entry--flip .education__card { grid-column: 1 / 6; grid-row: 1; }
+  .education__entry--flip .education__photos { grid-column: 6 / 13; grid-row: 1; }
+
+    /* Moldura deslocada atrás da foto única: ideia de camadas que se somam */
+  .education__photos--single {
+    position: relative;
+    isolation: isolate;
+  }
+  .education__photos--single::before {
+    content: '';
+    position: absolute;
+    inset: 1.5rem -1.5rem -1.5rem 1.5rem;
+    z-index: -1;
+    border: 1px solid var(--color-lime-soft);
+  }
+}

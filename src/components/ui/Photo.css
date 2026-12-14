@@ -1,0 +1,65 @@
+/* A foto sempre preenche o quadro pai (que define a proporção). */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * Quadro de foto: recorta a imagem e aplica o zoom discreto no hover.
+ * Uso: <div class="photo-frame" style="aspect-ratio: 4 / 5"><Photo /></div>
+ */
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-green-deep);
+}
+
+.photo-frame > .photo {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .photo-frame:hover > .photo {
+    transform: scale(1.035);
+  }
+}
+
+/*
+ * Moldura deslocada ("quadrado atrás da foto").
+ * Uso: adicione a classe `framed` ao elemento que envolve o .photo-frame
+ * (e `framed--left` para deslocar a moldura para a esquerda em vez da direita).
+ * O deslocamento (--offset) é menor no celular para caber dentro das margens.
+ */
+.framed {
+  --offset: 0.6rem;
+  --frame-x: var(--offset);
+  --frame-y: var(--offset);
+  position: relative;
+  isolation: isolate;
+}
+.framed--left { --frame-x: calc(var(--offset) * -1); }
+
+.framed::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--color-lime-soft);
+  transform: translate(var(--frame-x), var(--frame-y));
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+@media (min-width: 860px) {
+  .framed { --offset: 1.1rem; }
+}
+@media (min-width: 860px) and (hover: hover) {
+  /* ao passar o mouse, a moldura se afasta um pouco */
+  .framed:hover::before {
+    transform: translate(calc(var(--frame-x) * 1.6), calc(var(--frame-y) * 1.6));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .framed::before { transition: none; }
+}

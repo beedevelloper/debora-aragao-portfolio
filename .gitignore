@@ -1,0 +1,35 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Dependências
+node_modules/
+
+# Build (gerado por `npm run build`)
+dist/
+
+# Vercel
+.vercel/
+
+# Variáveis de ambiente e segredos
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos locais
+*.local
+coverage/
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

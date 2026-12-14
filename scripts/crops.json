@@ -1,0 +1,7 @@
+{
+  "_ajuda": "Recortes opcionais por arquivo de photos-originais/. Valores em fração (0 a 1) da imagem original: left, top, width, height. Use para remover logos, setas ou bordas que vieram embutidas na foto.",
+
+  "hero-coral.png":      { "left": 0.05, "top": 0.0,  "width": 0.9,  "height": 0.895 },
+  "opera-cantoras.png":  { "left": 0.07, "top": 0.09, "width": 0.86, "height": 0.7 },
+  "fli-plateia.png":     { "left": 0.0,  "top": 0.0,  "width": 0.955, "height": 0.895 }
+}

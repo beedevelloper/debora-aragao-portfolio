@@ -1,0 +1,114 @@
+.experience {
+  padding-bottom: var(--section-space);
+}
+
+.experience__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding-top: clamp(1rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.experience__subtitle {
+  max-width: 44rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+}
+
+/* ---------- Experiência principal ---------- */
+.experience__featured {
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.experience__kicker {
+  margin-bottom: 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ivory-muted);
+}
+
+.xcard--featured { aspect-ratio: 4 / 3; }
+
+/* Celular: foto horizontal; título e descrição um pouco menores para caberem no cartão */
+@media (max-width: 599px) {
+  .xcard--featured .xcard__content { padding: 0.9rem 1.1rem; }
+  .xcard--featured .xcard__title { font-size: 1.1rem; }
+  .xcard--featured .xcard__description {
+    padding-top: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+}
+
+/* ---------- Grupos ---------- */
+.experience__group {
+  margin-top: clamp(4rem, 9vw, 7rem);
+}
+
+.experience__group--end .experience__group-title {
+  text-align: right;
+}
+
+.experience__group-title {
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--color-lime);
+}
+
+@media (min-width: 860px) {
+  .experience__group-title { font-size: clamp(2.4rem, 1rem + 3vw, 3.5rem); }
+}
+
+.experience__grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  padding: 0;
+  list-style: none;
+}
+
+.xcard--stage,
+.xcard--choir { aspect-ratio: 4 / 5; }
+
+/* No celular, cartões de 2 fotos lado a lado passam a empilhar (cada foto mantém tamanho útil) */
+@media (max-width: 599px) {
+  .xcard__media--row {
+    grid-template-columns: none;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 600px) {
+  .experience__grid--choir { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 700px) {
+  .experience__grid--stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xcard--stage { aspect-ratio: 1 / 1; }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 860px) {
+  .xcard--featured { aspect-ratio: 21 / 9; }
+  .xcard--stage { aspect-ratio: 4 / 3; }
+
+  /* Com a foto larga, título e texto ficam alinhados ao grid do site */
+  .xcard--featured .xcard__content {
+    padding-inline: max(var(--gutter), calc((100vw - var(--content-max)) / 2 + var(--gutter)));
+  }
+  .xcard--featured .xcard__title { max-width: 40rem; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem); }
+  .xcard--featured .xcard__description { max-width: 42rem; }
+}
+
+@media (min-width: 1100px) {
+  .experience__grid--choir { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .xcard--choir { aspect-ratio: 3 / 4; }
+}

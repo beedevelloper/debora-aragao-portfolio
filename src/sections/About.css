@@ -1,0 +1,50 @@
+.about {
+  padding-block: var(--section-space);
+}
+
+.about__grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.about__prose {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  max-width: 40rem;
+}
+
+/* Frase-síntese: destaque editorial */
+.about__quote {
+  margin-top: 1.6em !important;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--color-lime);
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.8rem);
+  line-height: 1.35;
+  color: var(--color-lime);
+}
+
+.about__frame {
+  aspect-ratio: 5 / 6;
+}
+
+.about__photo {
+  width: min(100%, 26rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 860px) {
+  .about__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(3rem, 7vw, 8rem);
+    align-items: center;
+  }
+
+  .about__photo {
+    width: 100%;
+    max-width: 27rem;
+    margin-inline: 0 auto;
+    justify-self: end;
+    /* leve deslocamento vertical: composição assimétrica */
+    margin-top: 4rem;
+  }
+}

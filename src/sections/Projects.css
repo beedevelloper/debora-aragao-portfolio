@@ -1,0 +1,83 @@
+.projects {
+  padding-bottom: var(--section-space);
+}
+
+.projects__intro {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.project {
+  display: grid;
+}
+
+.project__photo {
+  aspect-ratio: 4 / 5;
+  width: calc(100% - 2 * var(--gutter));
+  margin: 0.6rem auto 0;
+}
+
+/* o quadro da foto preenche o contêiner (que tem a moldura deslocada atrás) */
+.project__frame {
+  position: absolute;
+  inset: 0;
+}
+
+.project__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: clamp(3rem, 8vw, 5rem) var(--gutter);
+  text-align: center;
+}
+
+.project__description {
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--color-lime-soft);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-lime);
+  text-decoration: none;
+  transition: border-color var(--duration-base) ease;
+}
+.project__link:hover {
+  border-color: var(--color-lime);
+}
+
+/* Celular: em todos os projetos o texto vem primeiro e a foto depois */
+@media (max-width: 859px) {
+  .project__body { order: 1; }
+  .project__photo { order: 2; margin: 0 auto 1.5rem; }
+}
+
+/* ---------- Desktop: 50/50, alternando o lado da foto ---------- */
+@media (min-width: 860px) {
+   .project {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    padding-block: clamp(1.5rem, 4svh, 3rem);
+  }
+
+  /* Foto inteira (proporção real), com altura limitada para a seção caber na tela */
+    .project__photo {
+    aspect-ratio: var(--ar);
+    width: auto;
+    margin: 0;
+    height: min(70svh, 33rem);
+    max-width: 88%;
+    justify-self: center;
+  }
+
+  .project--flip .project__photo { order: 2; }
+  .project--flip .project__body { order: 1; }
+}

@@ -1,0 +1,91 @@
+/* Esconde o cursor nativo só quando o personalizado está ativo (mouse + JS). */
+.has-custom-cursor,
+.has-custom-cursor a,
+.has-custom-cursor button,
+.has-custom-cursor [data-cursor] {
+  cursor: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast) ease;
+}
+
+.cursor-dot[data-visible='true'],
+.cursor-ring[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Ponto: 7px, segue o mouse exatamente. */
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--color-lime);
+  transition:
+    opacity var(--duration-fast) ease,
+    scale var(--duration-base) var(--ease-out);
+}
+
+/* Anel: acompanha com atraso; o "icon" interno é o que muda de tamanho. */
+.cursor-ring__icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1px solid var(--color-lime-soft);
+  border-radius: 50%;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-green-deep);
+  transition:
+    width var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out),
+    margin var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+
+/* Links e botões: anel maior e o ponto some. */
+.cursor-ring[data-state='link'] .cursor-ring__icon {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--color-lime);
+}
+.cursor-dot[data-state='link'],
+.cursor-dot[data-state='plus'] {
+  scale: 0;
+}
+
+/* Fotos interativas: círculo cheio com "+". */
+.cursor-ring[data-state='plus'] .cursor-ring__icon {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--color-lime);
+  background: var(--color-lime);
+}
+.cursor-ring[data-state='plus'] .cursor-ring__icon::before {
+  content: '+';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-ring__icon,
+  .cursor-dot {
+    transition: none;
+  }
+}

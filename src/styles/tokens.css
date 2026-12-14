@@ -1,0 +1,58 @@
+/*
+ * TOKENS DE DESIGN
+ * Toda cor, fonte, espaçamento e tempo de animação do site nasce aqui.
+ * Para mudar a identidade visual, edite este arquivo — o resto herda.
+ *
+ * Breakpoints usados no projeto (CSS não aceita variáveis em media queries):
+ *   mobile  < 600px   |   tablet  600–859px   |   desktop  ≥ 860px
+ *   notebook ≥ 1100px |   tela grande ≥ 1500px
+ */
+:root {
+  /* Cores */
+  --color-green-deep: #20291f;
+  --color-green-darker: #171e16;
+  --color-lime: #d9e52e;
+  --color-lime-soft: rgb(217 229 46 / 0.45);
+  --color-ivory: #f4f1e0;
+  --color-ivory-muted: #cdcab8; /* contraste ≥ 8:1 sobre o verde */
+
+  /* Famílias tipográficas */
+  --font-display: 'Bodoni Moda Variable', 'Bodoni 72', 'Playfair Display', Georgia, serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala tipográfica (fluida entre celular e telas grandes) */
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-title-lg: clamp(2.6rem, 1.6rem + 5vw, 6rem);
+  --text-title-md: clamp(2rem, 1.3rem + 3.4vw, 4rem);
+  --text-script: clamp(3.6rem, 2.2rem + 7vw, 8.5rem);
+  --text-script-md: clamp(3rem, 2rem + 5vw, 6.5rem);
+
+  /* Espaçamento */
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --section-space: clamp(4.5rem, 11vw, 9rem);
+  --content-max: 88rem;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.2s;
+  --duration-base: 0.35s;
+  --duration-slow: 0.6s;
+  --duration-reveal: 0.9s;
+
+  /* Camadas */
+  --z-header: 50;
+  --z-cursor: 100;
+}
+
+/* Desktop e notebooks (telas de ~19"): escala mais contida e espaços mais arejados */
+@media (min-width: 860px) {
+  :root {
+    --text-title-lg: clamp(2.6rem, 1.2rem + 3.6vw, 4.75rem);
+    --text-title-md: clamp(2rem, 1rem + 2.6vw, 3.4rem);
+    --text-script: clamp(3.6rem, 1.6rem + 5vw, 6.5rem);
+    --text-script-md: clamp(3rem, 1.6rem + 3.6vw, 5rem);
+    --section-space: clamp(4rem, 8vw, 6.5rem);
+    --content-max: 78rem;
+  }
+}

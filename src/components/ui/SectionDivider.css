@@ -1,0 +1,31 @@
+.divider {
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter);
+}
+
+.divider > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.divider--end > div {
+  flex-direction: row-reverse;
+}
+
+.divider__word {
+  font-family: var(--font-script);
+  font-size: clamp(2.6rem, 7vw, 5.5rem);
+  line-height: 1;
+  color: var(--color-lime);
+  white-space: nowrap;
+}
+
+.divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--color-lime-soft), transparent);
+}
+
+.divider--end .divider__line {
+  background: linear-gradient(to left, var(--color-lime-soft), transparent);
+}

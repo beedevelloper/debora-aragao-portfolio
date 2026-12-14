@@ -1,0 +1,40 @@
+.script-heading {
+  display: flex;
+  flex-direction: column;
+}
+
+.script-heading--start { align-items: flex-start; text-align: left; }
+.script-heading--center { align-items: center; text-align: center; }
+.script-heading--end { align-items: flex-end; text-align: right; }
+
+.script-heading__script {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-script);
+  font-size: var(--text-script);
+  line-height: 0.9;
+  color: var(--color-lime);
+  /* toca o topo do título, como na referência, sem prejudicar a leitura (acentos livres) */
+  margin-bottom: -0.1em;
+  padding-inline: 0.15em;
+  white-space: nowrap;
+}
+
+.script-heading__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-title-lg);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+  text-wrap: balance;
+}
+
+.script-heading--md .script-heading__title {
+  font-size: var(--text-title-md);
+}
+
+.script-heading--md .script-heading__script {
+  font-size: var(--text-script-md);
+}
