@@ -11,6 +11,12 @@ export const site = {
   roleScript: 'Cantora',
   tagline: 'Soprano, educadora musical e conquistense',
   heroCta: 'Conheça minha trajetória',
+
+  /** Endereço oficial do site (usado no botão de compartilhar). */
+  url: 'https://cantoradeboraaragao.vercel.app/',
+  shareTitle: 'Débora Aragão — Cantora, soprano e educadora musical',
+  shareText: 'Conheça o portfólio da cantora e educadora musical Débora Aragão.',
+
   /** Frase-síntese usada como conceito do design. */
   motto: 'Mais do que fazer música, escolhi fazer dela uma maneira de estar no mundo.',
 } as const;

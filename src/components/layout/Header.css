@@ -29,8 +29,7 @@
 .header__bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   padding: 1.35rem var(--gutter);
   transition: padding var(--duration-base) var(--ease-out);
 }
@@ -47,6 +46,7 @@
   min-height: 44px;
   color: var(--color-ivory);
   text-decoration: none;
+    margin-right: auto; /* empurra menu, compartilhar e hambúrguer para a direita */
 }
 
 .header__brand-mark {

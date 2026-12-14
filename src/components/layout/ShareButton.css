@@ -1,0 +1,58 @@
+.share-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-lime-soft);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-lime);
+  transition:
+    background-color var(--duration-base) ease,
+    color var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+
+.share-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (hover: hover) {
+  .share-btn:hover {
+    background: var(--color-lime);
+    border-color: var(--color-lime);
+    color: var(--color-green-deep);
+  }
+}
+
+/* Aviso rápido ("Link copiado!") */
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: calc(var(--z-header) + 1);
+  max-width: calc(100vw - 2rem);
+  padding: 0.75rem 1.3rem;
+  background: var(--color-lime);
+  color: var(--color-green-deep);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 1rem);
+  transition:
+    opacity var(--duration-base) ease,
+    transform var(--duration-base) var(--ease-out);
+}
+
+.share-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .share-toast { transition: none; }
+}

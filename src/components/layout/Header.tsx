@@ -4,6 +4,7 @@ import { site } from '../../data/site';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { useScrolled } from '../../hooks/useScrolled';
+import { ShareButton } from './ShareButton';
 import './Header.css';
 
 interface HeaderProps {
@@ -50,18 +51,6 @@ export function Header({ items, activeId }: HeaderProps) {
           <span className="header__brand-name">{site.name}</span>
         </a>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="header__toggle"
-          aria-expanded={menuIsOpen}
-          aria-controls="primary-nav"
-          aria-label={menuIsOpen ? 'Fechar menu' : 'Abrir menu'}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="header__toggle-bars" aria-hidden="true" />
-        </button>
-
         <nav
           ref={navRef}
           id="primary-nav"
@@ -83,6 +72,20 @@ export function Header({ items, activeId }: HeaderProps) {
             ))}
           </ul>
         </nav>
+
+        <ShareButton />
+
+        <button
+          ref={toggleRef}
+          type="button"
+          className="header__toggle"
+          aria-expanded={menuIsOpen}
+          aria-controls="primary-nav"
+          aria-label={menuIsOpen ? 'Fechar menu' : 'Abrir menu'}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="header__toggle-bars" aria-hidden="true" />
+        </button>
       </div>
 
       <div
