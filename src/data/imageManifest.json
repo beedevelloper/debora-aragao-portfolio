@@ -9,21 +9,14 @@
     ]
   },
   "conservatorio": {
-    "width": 1536,
-    "height": 1024,
+    "width": 1800,
+    "height": 1200,
     "widths": [
       480,
       800,
       1200,
-      1536
-    ]
-  },
-  "contato-violao": {
-    "width": 514,
-    "height": 914,
-    "widths": [
-      480,
-      514
+      1600,
+      1800
     ]
   },
   "coro-infantil": {
