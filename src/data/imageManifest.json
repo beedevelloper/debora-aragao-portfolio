@@ -9,14 +9,13 @@
     ]
   },
   "conservatorio": {
-    "width": 2688,
-    "height": 1792,
+    "width": 1536,
+    "height": 1024,
     "widths": [
       480,
       800,
       1200,
-      1600,
-      1920
+      1536
     ]
   },
   "contato-violao": {
